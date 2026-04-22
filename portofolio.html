@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Droplets Workshop — Koleksi karya kulit asli, metal works, corporate gift, dan aksesori custom premium.">
+  <title>Portofolio — Droplets Workshop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Workshop Robot Background -->
+  <div id="workshopRobot" class="workshop-robot large-3d-robot">
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3a3a3a"/>
+          <stop offset="50%" stop-color="#141311"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <radialGradient id="metalShine" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#6a6a6a"/>
+          <stop offset="80%" stop-color="#1a1a1a"/>
+          <stop offset="100%" stop-color="#0a0a0a"/>
+        </radialGradient>
+        <linearGradient id="copperGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe6a0"/>
+          <stop offset="30%" stop-color="#e89d53"/>
+          <stop offset="100%" stop-color="#8c4e1a"/>
+        </linearGradient>
+        <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="20%" stop-color="#ffe6a0"/>
+          <stop offset="100%" stop-color="#e89d53" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="15" dy="25" stdDeviation="15" flood-color="#000" flood-opacity="0.8"/>
+        </filter>
+        <filter id="innerShadow">
+          <feOffset dx="0" dy="5"/>
+          <feGaussianBlur stdDeviation="7" result="offset-blur"/>
+          <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+          <feFlood flood-color="black" flood-opacity="0.9" result="color"/>
+          <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+          <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+        </filter>
+      </defs>
+
+      <g id="robotNeck" filter="url(#dropShadow)">
+        <path d="M 180 350 L 320 350 L 300 500 L 200 500 Z" fill="url(#metalDark)" stroke="#000" stroke-width="4"/>
+        <rect x="220" y="360" width="20" height="140" fill="url(#metalShine)" rx="10"/>
+        <rect x="260" y="360" width="20" height="140" fill="url(#metalShine)" rx="10"/>
+        <path d="M 180 380 Q 250 400 320 380" fill="none" stroke="url(#copperGlow)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 190 420 Q 250 440 310 420" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      
+      <g id="robotHead" filter="url(#dropShadow)">
+        <path d="M 120 320 C 80 320, 60 150, 150 100 C 200 70, 300 70, 350 100 C 440 150, 420 320, 380 320 L 250 360 Z" fill="url(#metalShine)" stroke="#222" stroke-width="4" filter="url(#innerShadow)"/>
+        
+        <path d="M 160 120 L 340 120 L 360 180 L 140 180 Z" fill="url(#metalDark)" stroke="#111" stroke-width="2"/>
+        <circle cx="170" cy="135" r="4" fill="url(#metalShine)"/>
+        <circle cx="330" cy="135" r="4" fill="url(#metalShine)"/>
+        <circle cx="155" cy="165" r="4" fill="url(#metalShine)"/>
+        <circle cx="345" cy="165" r="4" fill="url(#metalShine)"/>
+        <path d="M 220 120 L 280 120 L 260 80 L 240 80 Z" fill="url(#copperGlow)"/>
+
+        <!-- Visor -->
+        <path d="M 80 200 C 150 180, 350 180, 420 200 C 440 280, 380 320, 250 320 C 120 320, 60 280, 80 200 Z" fill="#040404" stroke="#000" stroke-width="8" filter="url(#innerShadow)"/>
+        <path d="M 80 200 C 150 180, 350 180, 420 200 C 440 280, 380 320, 250 320 C 120 320, 60 280, 80 200 Z" fill="none" stroke="url(#copperGlow)" stroke-width="5"/>
+
+        <g id="robotEyes">
+          <ellipse cx="175" cy="250" rx="55" ry="35" fill="#000"/>
+          <ellipse cx="325" cy="250" rx="55" ry="35" fill="#000"/>
+          
+          <circle cx="175" cy="250" r="30" fill="url(#copperGlow)"/>
+          <circle cx="325" cy="250" r="30" fill="url(#copperGlow)"/>
+          
+          <circle cx="175" cy="250" r="22" fill="url(#eyeGlow)"/>
+          <circle cx="325" cy="250" r="22" fill="url(#eyeGlow)"/>
+          
+          <circle cx="175" cy="250" r="10" fill="#ffffff" filter="blur(2px)"/>
+          <circle cx="325" cy="250" r="10" fill="#ffffff" filter="blur(2px)"/>
+          
+          <line x1="120" y1="250" x2="380" y2="250" stroke="#ffd1a0" stroke-width="3" opacity="0.6">
+            <animate attributeName="y1" values="220;280;220" dur="2s" repeatCount="indefinite" />
+            <animate attributeName="y2" values="220;280;220" dur="2s" repeatCount="indefinite" />
+          </line>
+        </g>
+        
+        <!-- Cheeks -->
+        <rect x="90" y="270" width="40" height="10" rx="2" fill="url(#copperGlow)" transform="rotate(15, 110, 275)"/>
+        <rect x="95" y="290" width="35" height="10" rx="2" fill="url(#copperGlow)" transform="rotate(15, 112, 295)"/>
+        <rect x="370" y="270" width="40" height="10" rx="2" fill="url(#copperGlow)" transform="rotate(-15, 390, 275)"/>
+        <rect x="375" y="290" width="35" height="10" rx="2" fill="url(#copperGlow)" transform="rotate(-15, 392, 295)"/>
+        
+        <!-- Ears -->
+        <rect x="30" y="190" width="50" height="70" rx="12" fill="url(#metalShine)" stroke="#111" stroke-width="5"/>
+        <circle cx="55" cy="225" r="15" fill="url(#copperGlow)"/>
+        <rect x="420" y="190" width="50" height="70" rx="12" fill="url(#metalShine)" stroke="#111" stroke-width="5"/>
+        <circle cx="445" cy="225" r="15" fill="url(#copperGlow)"/>
+        
+        <!-- Antenna -->
+        <path d="M 230 100 L 230 40 L 270 40 L 270 100 Z" fill="url(#metalShine)"/>
+        <circle cx="250" cy="30" r="20" fill="url(#eyeGlow)">
+           <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite" />
+           <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite" />
+        </circle>
+      </g>
+      
+      <g id="robotHandL" filter="url(#dropShadow)">
+        <path d="M -150 550 L -50 350 L 50 400 L -50 600 Z" fill="url(#metalDark)" />
+        <path d="M -50 350 L 50 250 L 120 280 L 20 380 Z" fill="url(#metalShine)" stroke="#111" stroke-width="4" filter="url(#innerShadow)"/>
+        <!-- Pincers -->
+        <path d="M 50 250 L 90 120 L 140 160 L 100 270 Z" fill="url(#metalDark)" stroke="#8c4e1a" stroke-width="3"/>
+        <path d="M 120 280 L 220 200 L 240 250 L 140 310 Z" fill="url(#metalDark)" stroke="#8c4e1a" stroke-width="3"/>
+        <!-- Pivot Joint -->
+        <circle cx="100" cy="270" r="22" fill="url(#metalShine)" stroke="#111" stroke-width="3"/>
+        <circle cx="100" cy="270" r="12" fill="url(#copperGlow)"/>
+      </g>
+
+      <g id="robotHandR" filter="url(#dropShadow)">
+        <path d="M 650 550 L 550 350 L 450 400 L 550 600 Z" fill="url(#metalDark)" />
+        <path d="M 550 350 L 450 250 L 380 280 L 480 380 Z" fill="url(#metalShine)" stroke="#111" stroke-width="4" filter="url(#innerShadow)"/>
+        <!-- Pincers -->
+        <path d="M 450 250 L 410 120 L 360 160 L 400 270 Z" fill="url(#metalDark)" stroke="#8c4e1a" stroke-width="3"/>
+        <path d="M 380 280 L 280 200 L 260 250 L 360 310 Z" fill="url(#metalDark)" stroke="#8c4e1a" stroke-width="3"/>
+        <!-- Pivot Joint -->
+        <circle cx="400" cy="270" r="22" fill="url(#metalShine)" stroke="#111" stroke-width="3"/>
+        <circle cx="400" cy="270" r="12" fill="url(#copperGlow)"/>
+      </g>
+    </svg>
+  </div>
+  <nav class="nav" id="navbar">
+    <a href="index.html"><img src="assets/logo.png" alt="Droplets Workshop" class="nav-logo"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="tentang.html">Tentang</a></li>
+      <li><a href="portofolio.html" class="active">Portofolio</a></li>
+      <li><a href="layanan.html">Layanan</a></li>
+      <li><a href="kontak.html" class="nav-cta">Hubungi Kami</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container">
+      <p class="section-label reveal">Portofolio</p>
+      <h1 class="page-hero-title reveal">Karya yang<br><span class="gradient-text">berbicara sendiri.</span></h1>
+      <p class="page-hero-desc reveal">Setiap produk hasil dari proses kreatif yang panjang, material pilihan, dan keahlian tangan-tangan terampil.</p>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="portfolio-filter section-padding" style="padding-top:80px;">
+    <div class="container">
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active" data-filter="all">Semua</button>
+        <button class="filter-tab" data-filter="leather">Kulit</button>
+        <button class="filter-tab" data-filter="metal">Metal Works</button>
+        <button class="filter-tab" data-filter="corporate">Korporat</button>
+        <button class="filter-tab" data-filter="accessories">Aksesori</button>
+      </div>
+
+      <div class="portfolio-full-grid" id="portfolioGrid">
+        <!-- Leather -->
+        <div class="portfolio-full-item reveal" data-category="leather">
+          <img src="assets/portfolio-1.png" alt="Tas & Aksesori Kulit Premium" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Koleksi Unggulan</span>
+            <h3>Tas & Aksesori Kulit Premium</h3>
+            <p>Messenger bag, dompet, dan gantungan kunci dari kulit asli full-grain</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="leather accessories">
+          <img src="assets/portfolio-2.png" alt="Dompet & Card Holder" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Aksesori</span>
+            <h3>Dompet & Card Holder</h3>
+            <p>Hand-stitched vegetable tanned leather</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="leather accessories">
+          <img src="assets/portfolio-3.png" alt="Aksesori Kulit & Kayu" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Custom</span>
+            <h3>Aksesori Kulit & Kayu</h3>
+            <p>Watch strap, phone case, gelang kulit custom</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="corporate">
+          <img src="assets/portfolio-4.png" alt="Corporate Gift Set" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Korporat</span>
+            <h3>Corporate Gift Set</h3>
+            <p>Journal, pen holder, dan keychain untuk branding perusahaan</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="leather">
+          <img src="assets/portfolio-6.png" alt="Tote Bag & Sabuk Kulit" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Premium</span>
+            <h3>Tote Bag & Sabuk Kulit</h3>
+            <p>Full grain leather dengan detail hand-stitched</p>
+          </div>
+        </div>
+
+        <!-- Metal Works -->
+        <div class="portfolio-full-item reveal" data-category="metal accessories">
+          <img src="assets/portfolio-7.png" alt="Cincin Metal Custom Laser" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Metal Works</span>
+            <h3>Cincin Custom Laser Engraving</h3>
+            <p>Signet ring dan cincin custom dengan engraving presisi tinggi</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="metal leather">
+          <img src="assets/portfolio-8.png" alt="Buckle Sabuk Custom" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Metal Works</span>
+            <h3>Buckle Sabuk Custom</h3>
+            <p>Brass dan stainless steel buckle dengan detail engraving vintage</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="metal accessories">
+          <img src="assets/portfolio-9.png" alt="Keychain Metal & Kulit" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Aksesori</span>
+            <h3>Keychain Metal & Kulit</h3>
+            <p>Brass keychain, bottle opener, dog tag dengan leather cord</p>
+          </div>
+        </div>
+
+        <div class="portfolio-full-item reveal" data-category="leather corporate">
+          <img src="assets/portfolio-10.png" alt="Leather Journal" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Premium</span>
+            <h3>Leather Journal & Notebook</h3>
+            <p>Journal kulit hand-stitched dengan emboss cover custom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" style="padding-top:80px;">
+    <div class="container reveal">
+      <p class="section-label">Punya ide produk?</p>
+      <h2 class="section-title">Wujudkan bersama kami.</h2>
+      <p class="section-desc" style="margin:0 auto 48px;">Kami siap membuat produk custom sesuai kebutuhan Anda.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/6282319831144" target="_blank" class="btn-primary">Konsultasi Gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="kontak.html" class="btn-secondary">Halaman Kontak</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-navigation reveal">
+    <div class="page-nav-item prev">
+      <span class="page-nav-label">Sebelumnya</span>
+      <a href="tentang.html" class="page-nav-link page-nav-prev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Tentang
+      </a>
+    </div>
+    <div class="page-nav-item next">
+      <span class="page-nav-label">Selanjutnya</span>
+      <a href="layanan.html" class="page-nav-link page-nav-next">
+        Layanan
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="assets/logo.png" alt="Droplets" class="footer-brand-logo"><p>Industri kreatif bidang jasa & produksi kulit, kayu, metal dan garmen. Bandung, sejak 2011.</p></div>
+        <div class="footer-col"><h4>Halaman</h4><ul><li><a href="tentang.html">Tentang</a></li><li><a href="portofolio.html">Portofolio</a></li><li><a href="layanan.html">Layanan</a></li><li><a href="kontak.html">Kontak</a></li></ul></div>
+        <div class="footer-col"><h4>Marketplace</h4><ul><li><a href="https://shopee.co.id/dropletsindonesiaofficial" target="_blank">Shopee</a></li><li><a href="https://www.tokopedia.com/droplets-indonesia" target="_blank">Tokopedia</a></li></ul></div>
+        <div class="footer-col"><h4>Hubungi</h4><ul><li><a href="mailto:droplets411@gmail.com">droplets411@gmail.com</a></li><li><a href="https://wa.me/6282319831144" target="_blank">WhatsApp</a></li><li><a href="https://www.instagram.com/droplets.workshop/" target="_blank">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Droplets Workshop. Seluruh hak dilindungi.</p></div>
+    </div>
+  </footer>
+  <a href="https://wa.me/6282319831144" target="_blank" class="wa-float"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+  <script src="script.js"></script>
+</body>
+</html>
